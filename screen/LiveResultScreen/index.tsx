@@ -8,7 +8,7 @@ import analytics from '@react-native-firebase/analytics';
 import { useRouter } from "expo-router";
 import moment from "moment";
 import { useEffect, useState } from "react";
-import { Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { BannerAd, BannerAdSize } from "react-native-google-mobile-ads";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from 'react-native-webview';
@@ -42,38 +42,41 @@ function LiveResultScreen() {
     const injectedJavaScript = `
         (function() {
             function hideElements() {
-                const style = document.createElement('style');
-                style.textContent = \`
-                    /* Ẩn link */
-                    a { display: none !important; }
-                    .clnote { display: none !important; }
+                if (!document.getElementById('xskt-live-style')) {
+                    const style = document.createElement('style');
+                    style.id = 'xskt-live-style';
+                    style.textContent = \`
+                        /* Ẩn link */
+                        a { display: none !important; }
+                        .clnote { display: none !important; }
 
-                    .txt-giai {
-                        font-weight: 600;
-                        font-size: 16px;
-                    }
-                    
-                    /* Ẩn control panel (đầy đủ, 2 số, 3 số) */
-                    .control-panel { display: none !important; }
-                    .hover-panel { display: none !important; }
-                    .buttons-wrapper { display: none !important; }
-                    
-                    /* Ẩn bảng đầu đuôi */
-                    .col-firstlast { display: none !important; }
-                    
-                    /* Ngăn scroll */
-                    html, body {
-                        overflow: hidden !important;
-                        height: 100% !important;
-                        background-color: ${color.bgCard} !important;
-                    }
-                    
-                    body {
-                        margin: 0 !important;
-                        padding: 0 !important;
-                    }
-                \`;
-                document.head.appendChild(style);
+                        .txt-giai {
+                            font-weight: 600;
+                            font-size: 16px;
+                        }
+                        
+                        /* Ẩn control panel (đầy đủ, 2 số, 3 số) */
+                        .control-panel { display: none !important; }
+                        .hover-panel { display: none !important; }
+                        .buttons-wrapper { display: none !important; }
+                        
+                        /* Ẩn bảng đầu đuôi */
+                        .col-firstlast { display: none !important; }
+                        
+                        html, body {
+                            overflow-x: hidden !important;
+                            overflow-y: auto !important;
+                            -webkit-overflow-scrolling: touch !important;
+                            background-color: ${color.bgCard} !important;
+                        }
+                        
+                        body {
+                            margin: 0 !important;
+                            padding: 0 !important;
+                        }
+                    \`;
+                    document.head.appendChild(style);
+                }
                 
                 // Lấy ngày từ h1
                 const h1Element = document.querySelector('h1.regional-title');
@@ -89,18 +92,13 @@ function LiveResultScreen() {
                 }
                 
                 // Chặn tất cả click event
-                document.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }, true);
-                
-                document.addEventListener('touchstart', function(e) {
-                    e.stopPropagation();
-                }, true);
-                
-                // Ngăn scroll bằng JavaScript
-                document.body.style.overflow = 'hidden';
-                document.documentElement.style.overflow = 'hidden';
+                if (!window.__xsktClickBlocked) {
+                    window.__xsktClickBlocked = true;
+                    document.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }, true);
+                }
             }
             
             if (document.readyState === 'loading') {
@@ -129,7 +127,7 @@ function LiveResultScreen() {
     return (
         <LoadingScreen isLoading={loading}>
             <View style={[styles.screenWrapper, { backgroundColor: color.bg }]}>
-                <ScrollView style={styles.container} contentContainerStyle={[styles.root, { backgroundColor: color.bg }]}>
+                <View style={[styles.root, { backgroundColor: color.bg }]}>
                     <CardUi title={isLive ? "Trực tiếp kết quả xổ số hôm nay" : "Hiện tại chưa đến giờ quay số."}>
                         <ButtonUi
                             type="outline"
@@ -148,10 +146,9 @@ function LiveResultScreen() {
                             source={{ uri: 'https://xosothantai.mobi/embedded/kq-mienbac' }}
                             injectedJavaScript={injectedJavaScript}
                             onMessage={handleWebViewMessage}
-                            scrollEnabled={false}
-                            bounces={false}
-                            overScrollMode="never"
-                            showsVerticalScrollIndicator={false}
+                            scrollEnabled
+                            nestedScrollEnabled
+                            showsVerticalScrollIndicator
                             showsHorizontalScrollIndicator={false}
                             onShouldStartLoadWithRequest={(request) => {
                                 if (request.url === 'https://xosothantai.mobi/embedded/kq-mienbac' ||
@@ -162,7 +159,7 @@ function LiveResultScreen() {
                             }}
                         />
                     </CardUi>
-                </ScrollView>
+                </View>
 
                 <View
                     style={[
@@ -193,7 +190,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     root: {
-        flexGrow: 1,
+        flex: 1,
         paddingHorizontal: PADDING_PAGE,
         paddingTop: PADDING_PAGE,
         gap: PADDING_PAGE,

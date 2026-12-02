@@ -13,7 +13,7 @@ import {
   View,
   VirtualizedList
 } from "react-native";
-import { useInterstitialAd } from "react-native-google-mobile-ads";
+import { useInterstitialAd } from "@/hooks/useInterstitialAd";
 
 type DreamItem = {
   keyword: string;

@@ -1,7 +1,10 @@
+import { adUnitBannerId } from '@/configs/admod';
 import useColor from '@/hooks/useColor';
+import { PADDING_PAGE } from '@/theme/layout';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Platform, ScrollView, StyleSheet } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
 import ResultXSKT from '../../../components/commons/ResultXSKT';
 import ResultBox from './ResultBox';
 import UtilitiesCard from './UtilitiesCard';
@@ -24,12 +27,20 @@ export default function HomeScreen() {
       <WeatherBox />
       <ResultBox />
       <UtilitiesCard />
+      <View style={styles.bannerContainer}>
+        <BannerAd
+          unitId={adUnitBannerId}
+          size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+          requestOptions={{
+            requestNonPersonalizedAdsOnly: true,
+          }}
+        />
+      </View>
       <ResultXSKT
         disable
-        showBanner
         onPress={() => {
           router.push("/result")
-        }}  
+        }}
       />
     </ScrollView >
   );
@@ -42,6 +53,12 @@ const styles = StyleSheet.create({
   contentContainer: {
     flexGrow: 1,
     paddingBottom: Platform.OS === "android" ? 130 : 20,
+  },
+  bannerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    marginTop: PADDING_PAGE,
   },
 });
 
