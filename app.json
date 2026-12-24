@@ -2,7 +2,7 @@
   "expo": {
     "name": "XSMB",
     "slug": "xskt",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "xskt",
@@ -31,7 +31,7 @@
       }
     },
     "android": {
-      "versionCode": 13,
+      "versionCode": 14,
       "googleServicesFile": "./google-services.json",
       "icon": "./assets/images/icon.png",
       "edgeToEdgeEnabled": true,

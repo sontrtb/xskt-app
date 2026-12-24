@@ -1,11 +1,9 @@
-import ButtonUi from "@/components/ui/ButtonUi";
 import TextInputUi from "@/components/ui/TextInputUi";
 import TextUi from "@/components/ui/TextUi";
 import data from "@/configs/dream_book_data.json";
 import useColor from "@/hooks/useColor";
 import { PADDING_PAGE } from "@/theme/layout";
 import analytics from '@react-native-firebase/analytics';
-import { useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import {
   StyleSheet,
@@ -21,17 +19,12 @@ type DreamItem = {
 function DreamBook() {
   const color = useColor();
   const [search, setSearch] = useState("");
-  const router = useRouter()
 
   useEffect(() => {
     analytics().logScreenView({
       screen_name: 'DreamBookScreen',
     });
   }, [])
-
-  const goChat = () => {
-    router.navigate("/chat");
-  }
 
   // Filter data
   const filteredData: DreamItem[] = useMemo(() => {
@@ -83,15 +76,6 @@ function DreamBook() {
         contentContainerStyle={styles.list}
         keyboardShouldPersistTaps="handled"
       />
-
-      <View style={[styles.footer, { borderColor: color.borderColor }]}>
-        <TextUi style={[styles.textFooter, { color: color.textNeutral }]}>Bạn có thể hỏi trợ lý ảo để đưa ra kết quả chính xác nhất.</TextUi>
-        <ButtonUi
-          text="Hỏi trợ lý ảo"
-          onPress={goChat}
-        />
-      </View>
-
     </View>
   );
 }
@@ -102,6 +86,7 @@ const styles = StyleSheet.create({
   },
   list: {
     paddingHorizontal: PADDING_PAGE,
+    paddingBottom: PADDING_PAGE,
   },
   item: {
     flexDirection: "row",
@@ -115,16 +100,6 @@ const styles = StyleSheet.create({
   number: {
     fontWeight: "600",
   },
-  footer: {
-    padding: PADDING_PAGE,
-    paddingBottom: 0,
-    borderTopWidth: 1
-  },
-  textFooter: {
-    textAlign: "center",
-    paddingHorizontal: 40,
-    paddingBottom: PADDING_PAGE
-  }
 });
 
 
