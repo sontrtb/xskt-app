@@ -13,7 +13,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { useRouter } from 'expo-router';
 import { useEffect } from "react";
 import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
-import { useInterstitialAd } from "@/hooks/useInterstitialAd";
+import { useInterstitialAd } from "react-native-google-mobile-ads";
 
 function NoteScreen() {
   const color = useTheme();

@@ -12,7 +12,7 @@ import { useRouter } from "expo-router";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Dimensions, StyleSheet, Text, View } from "react-native";
-import { useInterstitialAd } from "@/hooks/useInterstitialAd";
+import { useInterstitialAd } from "react-native-google-mobile-ads";
 import Animated, {
     Easing,
     useAnimatedStyle,

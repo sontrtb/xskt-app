@@ -2,7 +2,7 @@
   "expo": {
     "name": "XSMB",
     "slug": "xskt",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "xskt",
@@ -31,7 +31,7 @@
       }
     },
     "android": {
-      "versionCode": 12,
+      "versionCode": 13,
       "googleServicesFile": "./google-services.json",
       "icon": "./assets/images/icon.png",
       "edgeToEdgeEnabled": true,
@@ -54,12 +54,17 @@
       [
         "expo-build-properties",
         {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          },
           "ios": {
             "useFrameworks": "static",
             "buildReactNativeFromSource": true
           }
         }
       ],
+      "./plugins/withAndroidProguardOptimize",
       "expo-router",
       [
         "expo-splash-screen",

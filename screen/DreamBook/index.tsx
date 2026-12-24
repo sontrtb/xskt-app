@@ -1,7 +1,6 @@
 import ButtonUi from "@/components/ui/ButtonUi";
 import TextInputUi from "@/components/ui/TextInputUi";
 import TextUi from "@/components/ui/TextUi";
-import { adUnitInterstitialId } from "@/configs/admod";
 import data from "@/configs/dream_book_data.json";
 import useColor from "@/hooks/useColor";
 import { PADDING_PAGE } from "@/theme/layout";
@@ -13,7 +12,6 @@ import {
   View,
   VirtualizedList
 } from "react-native";
-import { useInterstitialAd } from "@/hooks/useInterstitialAd";
 
 type DreamItem = {
   keyword: string;
@@ -31,24 +29,8 @@ function DreamBook() {
     });
   }, [])
 
-  const { isLoaded, isClosed, load, show } = useInterstitialAd(adUnitInterstitialId);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  useEffect(() => {
-    if (isClosed) {
-      router.navigate("/chat")
-    }
-  }, [isClosed, router]);
-
   const goChat = () => {
-    if (isLoaded) {
-      show()
-      return;
-    }
-    router.navigate("/chat")
+    router.navigate("/chat");
   }
 
   // Filter data
